@@ -4,31 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Task::query();
+        $query = auth()->user()->tasks();
 
-        // Filter by Status
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
         }
-
-        // Filter by Priority
         if ($request->filled('priority')) {
             $query->where('priority', $request->priority);
         }
-
-        // Search
-        if ($request->filled('search')) {
-            $query->where('title', 'like', '%' . $request->search . '%');
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
         }
 
         $tasks = $query->latest()->get();
         return view('tasks.index', compact('tasks'));
     }
+
     public function create()
     {
         return view('tasks.create');
@@ -36,12 +33,15 @@ class TaskController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'priority' => 'required|in:low,medium,high',
+            'status' => 'required|in:pending,done',
             'deadline' => 'nullable|date',
+            'description' => 'nullable|string',
         ]);
 
-        Task::create($request->all());
+        auth()->user()->tasks()->create($validated);
 
         return redirect()->route('tasks.index')->with('success', 'Task created succesfully!');
     }

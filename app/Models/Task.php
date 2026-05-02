@@ -11,6 +11,9 @@ class Task extends Model
         'description',
         'status',
         'deadline',
-        'priority'
+        'priority',
+        'user_id'
     ];
+
+    
 }

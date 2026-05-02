@@ -13,7 +13,8 @@
             --bg-sidebar: #393E46;
             --accent: #00ADB5;
             --text-light: #EEEEEE;
-            --text-muted: #9BA4B5;
+            --text-muted: #ADB5BD;
+            /* Brightened silver-gray */
         }
 
         /* 1. Global Styles */
@@ -48,7 +49,7 @@
             object-fit: contain;
         }
 
-        /* 3. Navigation */
+        /* 3. Navigation Links */
         .nav-link {
             color: var(--text-light);
             font-weight: 500;
@@ -77,7 +78,7 @@
             color: var(--accent);
         }
 
-        /* 4. Components (Cards & Buttons) */
+        /* 4. Cards & Buttons */
         .custom-card {
             background-color: var(--bg-sidebar);
             border: none;
@@ -99,7 +100,7 @@
             transform: translateY(-2px);
         }
 
-        /* 5. Status & Priority Badges */
+        /* 5. Status Buttons & Priority Badges (The "Vibrant" Fix) */
         .btn-done {
             background-color: rgba(0, 215, 102, 0.15) !important;
             color: #00D766 !important;
@@ -118,28 +119,30 @@
         .priority-badge {
             padding: 5px 12px;
             border-radius: 6px;
-            font-weight: 600;
+            font-weight: 700;
+            /* Bold for readability */
             font-size: 0.75rem;
             border: 1px solid currentColor;
             text-transform: uppercase;
+            display: inline-block;
         }
 
         .priority-high {
-            background: rgba(255, 76, 76, 0.2);
-            color: #ff4c4c;
+            background: rgba(255, 76, 76, 0.2) !important;
+            color: #ff4c4c !important;
         }
 
         .priority-medium {
-            background: rgba(255, 204, 0, 0.2);
-            color: #ffcc00;
+            background: rgba(255, 204, 0, 0.2) !important;
+            color: #ffcc00 !important;
         }
 
         .priority-low {
-            background: rgba(0, 173, 181, 0.2);
-            color: #00ADB5;
+            background: rgba(0, 173, 181, 0.2) !important;
+            color: #00ADB5 !important;
         }
 
-        /* 6. Form Inputs (The Dark Theme Fix) */
+        /* 6. Form Styling (Dark Theme Inputs) */
         .form-control,
         .form-select {
             background-color: var(--bg-sidebar) !important;
@@ -172,31 +175,50 @@
 
         .form-label {
             color: var(--text-light) !important;
-            /* Make them the same bright white as main text */
-            font-weight: 600 !important;
-            font-size: 0.8rem !important;
+            font-weight: 600;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 8px;
             display: block;
             opacity: 0.9;
-            /* Slight transparency so it's not "piercing" white, but very readable */
         }
 
-        /* Fix for select arrow color */
         .form-select {
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23EEEEEE' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
         }
 
+        /* 7. Typography & Muted Text Management */
         .task-desc {
-            color: #ADB5BD !important;
+            color: var(--text-muted) !important;
             font-size: 0.85rem;
             line-height: 1.4;
         }
 
-        /* Ensure that when you type in the Description box, the text is white */
-        textarea.form-control {
-            color: var(--text-light) !important;
+        /* This rule handles general text inside Login/Register cards */
+        .custom-card p,
+        .custom-card .small,
+        .custom-card .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        /* We exclude spans that are badges from the gray-out rule */
+        .custom-card span:not(.priority-badge) {
+            color: var(--text-muted) !important;
+        }
+
+        .custom-card .form-label {
+            color: var(--accent) !important;
+        }
+
+        .custom-card a.accent-color {
+            color: var(--accent) !important;
+            font-weight: 600;
+        }
+
+        .custom-card a.accent-color:hover {
+            text-decoration: underline !important;
+            color: #00cbd3 !important;
         }
     </style>
 </head>
@@ -225,6 +247,21 @@
                     <hr class="text-secondary opacity-25">
                     <a href="#" class="nav-link px-2 mt-2"><i class="bi bi-gear"></i> Settings</a>
                 </div>
+                <div class="mt-auto mb-4 px-4">
+                    <hr class="text-secondary opacity-25">
+
+                    <div class="nav-link px-2 mb-0" style="cursor: default; opacity: 1;">
+                        <i class="bi bi-person-circle accent-color"></i>
+                        <span class="small fw-bold">{{ auth()->user()->name ?? 'Guest' }}</span>
+                    </div>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="nav-link px-2 w-100 text-start border-0 bg-transparent text-danger">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
+                </div>
             </div>
         </nav>
 
@@ -237,7 +274,10 @@
             @endif
             @yield('content')
         </div>
+
     </div>
+
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
