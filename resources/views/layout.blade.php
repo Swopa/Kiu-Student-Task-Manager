@@ -14,10 +14,8 @@
             --accent: #00ADB5;
             --text-light: #EEEEEE;
             --text-muted: #ADB5BD;
-            /* Brightened silver-gray */
         }
 
-        /* 1. Global Styles */
         body {
             background-color: var(--bg-dark);
             color: var(--text-light);
@@ -28,7 +26,6 @@
             color: var(--accent);
         }
 
-        /* 2. Layout (Sidebar & Content) */
         #sidebar {
             background-color: var(--bg-sidebar);
             min-height: 100vh;
@@ -49,7 +46,6 @@
             object-fit: contain;
         }
 
-        /* 3. Navigation Links */
         .nav-link {
             color: var(--text-light);
             font-weight: 500;
@@ -78,7 +74,6 @@
             color: var(--accent);
         }
 
-        /* 4. Cards & Buttons */
         .custom-card {
             background-color: var(--bg-sidebar);
             border: none;
@@ -100,7 +95,6 @@
             transform: translateY(-2px);
         }
 
-        /* 5. Status Buttons & Priority Badges (The "Vibrant" Fix) */
         .btn-done {
             background-color: rgba(0, 215, 102, 0.15) !important;
             color: #00D766 !important;
@@ -120,7 +114,6 @@
             padding: 5px 12px;
             border-radius: 6px;
             font-weight: 700;
-            /* Bold for readability */
             font-size: 0.75rem;
             border: 1px solid currentColor;
             text-transform: uppercase;
@@ -142,7 +135,6 @@
             color: #00ADB5 !important;
         }
 
-        /* 6. Form Styling (Dark Theme Inputs) */
         .form-control,
         .form-select {
             background-color: var(--bg-sidebar) !important;
@@ -188,21 +180,18 @@
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23EEEEEE' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
         }
 
-        /* 7. Typography & Muted Text Management */
         .task-desc {
             color: var(--text-muted) !important;
             font-size: 0.85rem;
             line-height: 1.4;
         }
 
-        /* This rule handles general text inside Login/Register cards */
         .custom-card p,
         .custom-card .small,
         .custom-card .text-muted {
             color: var(--text-muted) !important;
         }
 
-        /* We exclude spans that are badges from the gray-out rule */
         .custom-card span:not(.priority-badge) {
             color: var(--text-muted) !important;
         }

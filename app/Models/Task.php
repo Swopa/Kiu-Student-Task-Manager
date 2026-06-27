@@ -12,8 +12,14 @@ class Task extends Model
         'status',
         'deadline',
         'priority',
-        'user_id'
+        'user_id',
+        'attachment'
     ];
+
+    public function courses()
+{
+    return $this->belongsToMany(Course::class);
+}
 
     
 }

@@ -67,8 +67,29 @@
                         </span>
                     </td>
                     <td>
-                        <div class="fw-bold mb-0 text-white">{{ $task->title }}</div>
-                        <div class="task-desc">{{ Str::limit($task->description, 35) }}</div>
+                        <!-- Task Title & Description -->
+                        <div class="fw-bold mb-0 text-white">{{ $task->title }}
+                            
+                            @if($task->attachment)
+                            <a href="{{ asset('storage/' . $task->attachment) }}" target="_blank" class="ms-2 text-decoration-none accent-color" title="View Attachment">
+                                <i class="bi bi-paperclip" style="font-size: 1.1rem;"></i>
+                            </a>
+                            @endif
+                        </div>
+                        <div class="task-desc mb-2">{{ Str::limit($task->description, 35) }}</div>
+
+
+
+                        <!-- Displaying the Many-to-Many Associated Courses (New Change) -->
+                        @if($task->courses->count() > 0)
+                        <div class="d-flex flex-wrap gap-1 mt-1">
+                            @foreach($task->courses as $course)
+                            <span class="badge bg-secondary text-light" style="font-size: 0.65rem; background-color: rgba(255,255,255,0.08) !important; border: 1px solid rgba(255,255,255,0.15); font-weight: 500; letter-spacing: 0.5px;">
+                                {{ $course->code }}
+                            </span>
+                            @endforeach
+                        </div>
+                        @endif
                     </td>
                     <td>
                         <span class="small accent-color">
